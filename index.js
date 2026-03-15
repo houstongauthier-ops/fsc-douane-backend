@@ -9,7 +9,7 @@ app.use(express.json());
 const CLIENT_ID = '1482588509054304396';
 const CLIENT_SECRET = 'Ofqk6DnmYoeU4HotKzEtyfQiCA6Pplxs';
 const GUILD_ID = '692145438198857859';
-const REDIRECT_URI = process.env.REDIRECT_URI || 'https://fsc-douane-backend.up.railway.app/callback';
+const REDIRECT_URI = process.env.REDIRECT_URI || 'https://fsc-douane-backend.onrender.com/callback';
 const FRONTEND_URL = process.env.FRONTEND_URL || 'https://elaborate-flan-0ba67d.netlify.app';
 
 const ROLE_DOUANIER = '1201229701977485532';
