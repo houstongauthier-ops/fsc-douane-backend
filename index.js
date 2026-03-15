@@ -67,22 +67,24 @@ app.get('/callback', async (req, res) => {
 
     // Déterminer le rôle FSC
     let role = null;
-    if (ROLES_RESPONSABLE.some(r => memberRoles.includes(r))) {
-      role = 'douanierplus';
-    } else if (memberRoles.includes(ROLE_DOUANIER)) {
-      role = 'douanier';
+    let roleid = null;
+    for (const r of ROLES_RESPONSABLE) {
+      if (memberRoles.includes(r)) { role = 'douanierplus'; roleid = r; break; }
+    }
+    if (!role && memberRoles.includes(ROLE_DOUANIER)) {
+      role = 'douanier'; roleid = ROLE_DOUANIER;
     }
 
     if (!role) {
       return res.redirect(`${FRONTEND_URL}#error=no_role`);
     }
 
-    // Rediriger vers le frontend avec les infos dans le hash (Netlify ne le supprime pas)
     const params = new URLSearchParams({
       role,
       username: user.username,
       avatar: user.avatar || '',
-      userid: user.id
+      userid: user.id,
+      roleid: roleid
     });
     res.redirect(`${FRONTEND_URL}#${params}`);
 
