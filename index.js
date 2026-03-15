@@ -34,7 +34,7 @@ app.get('/login', (req, res) => {
 // Étape 2 : Discord renvoie un code, on l'échange contre un token
 app.get('/callback', async (req, res) => {
   const { code } = req.query;
-  if (!code) return res.redirect(`${FRONTEND_URL}?error=no_code`);
+  if (!code) return res.redirect(`${FRONTEND_URL}#error=no_code`);
 
   try {
     // Échanger le code contre un access token
@@ -74,21 +74,21 @@ app.get('/callback', async (req, res) => {
     }
 
     if (!role) {
-      return res.redirect(`${FRONTEND_URL}?error=no_role`);
+      return res.redirect(`${FRONTEND_URL}#error=no_role`);
     }
 
-    // Rediriger vers le frontend avec les infos
+    // Rediriger vers le frontend avec les infos dans le hash (Netlify ne le supprime pas)
     const params = new URLSearchParams({
       role,
       username: user.username,
       avatar: user.avatar || '',
       userid: user.id
     });
-    res.redirect(`${FRONTEND_URL}?${params}`);
+    res.redirect(`${FRONTEND_URL}#${params}`);
 
   } catch (err) {
     console.error('OAuth error:', err.response?.data || err.message);
-    res.redirect(`${FRONTEND_URL}?error=auth_failed`);
+    res.redirect(`${FRONTEND_URL}#error=auth_failed`);
   }
 });
 
