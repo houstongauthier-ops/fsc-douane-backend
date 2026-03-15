@@ -10,7 +10,7 @@ const CLIENT_ID = '1482588509054304396';
 const CLIENT_SECRET = 'Ofqk6DnmYoeU4HotKzEtyfQiCA6Pplxs';
 const GUILD_ID = '692145438198857859';
 const REDIRECT_URI = process.env.REDIRECT_URI || 'https://fsc-douane-backend.onrender.com/callback';
-const FRONTEND_URL = process.env.FRONTEND_URL || 'https://elaborate-flan-0ba67d.netlify.app';
+const FRONTEND_URL = process.env.FRONTEND_URL || 'https://fsc-server.github.io/fsc-douane';
 
 const ROLE_DOUANIER = '1201229701977485532';
 const ROLES_RESPONSABLE = [
